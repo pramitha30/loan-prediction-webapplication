@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Loan Prediction</h1>
+
+    <form method="post">
+        <input type="number" name="income" placeholder="Monthly Income" required>
+        <input type="number" name="credit" placeholder="CIBIL Score" required>
+        <input type="number" name="loan" placeholder="Loan Amount" required>
+        <button>Predict</button>
+    </form>
+
+    {% if result %}
+        <div class="{{ 'approved' if 'Approved' in result else 'rejected' }}">
+            {{ result }}
+        </div>
+    {% endif %}
+
+    <a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>
